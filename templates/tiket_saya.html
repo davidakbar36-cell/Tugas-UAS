@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Riwayat Tiket Saya</h3>
+<table class="table table-bordered bg-white">
+  <thead class="table-dark">
+    <tr><th>ID</th><th>Kategori</th><th>Jersey</th><th>Nomor BIB</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for r in daftar %}
+    <tr>
+      <td>#{{ r.id }}</td>
+      <td>{{ r.kategori.nama_kategori }}</td>
+      <td>{{ r.ukuran_jersey }}</td>
+      <td><strong>{{ r.nomor_bib or '-' }}</strong></td>
+      <td><span class="badge bg-{{ 'success' if r.status_bayar == 'Lunas' else 'warning' }}">{{ r.status_bayar }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

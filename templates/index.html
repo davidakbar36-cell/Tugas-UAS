@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-4 mb-4 bg-white rounded shadow-sm">
+  <h1 class="fw-bold">Reservasi Tiket Event Lari 2026</h1>
+  <p class="text-muted">Pilih kategori jarak favorit Anda dan amankan slot BIB sekarang!</p>
+</div>
+<div class="row g-3">
+  {% for k in kategori %}
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <span class="badge bg-danger mb-2">{{ k.jarak_km }} KM</span>
+        <h4>{{ k.nama_kategori }}</h4>
+        <p class="fs-5 fw-bold text-success">Rp{{ "{:,}".format(k.harga) }}</p>
+        <p class="text-muted">Sisa Kuota: {{ k.kuota }} peserta</p>
+        <a href="{{ url_for('pesan_tiket') }}" class="btn btn-danger w-100">Daftar Kategori Ini</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

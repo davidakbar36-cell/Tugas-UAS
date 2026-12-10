@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Dashboard Panitia (Admin)</h3>
+<div class="row g-3 mb-4">
+  <div class="col-md-6"><div class="card text-bg-primary p-3"><h4>{{ total_peserta }}</h4><span>Total Peserta Terdaftar</span></div></div>
+  <div class="col-md-6"><div class="card text-bg-success p-3"><h4>{{ total_tiket }}</h4><span>Total Reservasi Tiket</span></div></div>
+</div>
+<table class="table table-hover bg-white">
+  <thead class="table-dark">
+    <tr><th>ID</th><th>Peserta</th><th>Kategori</th><th>Jersey</th><th>BIB</th><th>Status</th><th>Aksi</th></tr>
+  </thead>
+  <tbody>
+    {% for r in reservasi %}
+    <tr>
+      <td>#{{ r.id }}</td>
+      <td>{{ r.peserta.nama }}</td>
+      <td>{{ r.kategori.nama_kategori }}</td>
+      <td>{{ r.ukuran_jersey }}</td>
+      <td>{{ r.nomor_bib or '-' }}</td>
+      <td>{{ r.status_bayar }}</td>
+      <td>
+        {% if r.status_bayar != 'Lunas' %}
+        <form method="POST" action="{{ url_for('admin_verifikasi', id=r.id) }}">
+          <button class="btn btn-sm btn-success">Verifikasi & Terbitkan BIB</button>
+        </form>
+        {% else %}
+        <span class="text-success fw-bold">Terverifikasi</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
