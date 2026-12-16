@@ -1,14 +1,31 @@
 {% extends "base.html" %}
+{% block title %}Pesan Tiket - MLAYU REK OJOK TURU AE {% endblock %}
 {% block content %}
 <div class="row justify-content-center">
-  <div class="col-md-6 bg-white p-4 rounded shadow-sm">
-    <h3 class="mb-3">Form Pemesanan Tiket Lari</h3>
-    <form method="POST" novalidate>
-      {{ form.hidden_tag() }}
-      <div class="mb-3">{{ form.kategori_id.label(class="form-label") }}{{ form.kategori_id(class="form-select") }}</div>
-      <div class="mb-3">{{ form.ukuran_jersey.label(class="form-label") }}{{ form.ukuran_jersey(class="form-select") }}</div>
-      {{ form.submit(class="btn btn-danger w-100") }}
-    </form>
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3 class="fw-bold mb-3">Reservasi Tiket Lari</h3>
+        <form method="POST">
+          {{ form.hidden_tag() }}
+          <div class="mb-3">
+            {{ form.kategori_id.label(class="form-label") }}
+            {{ form.kategori_id(class="form-select") }}
+            {% for err in form.kategori_id.errors %}
+              <div class="text-danger small">{{ err }}</div>
+            {% endfor %}
+          </div>
+          <div class="mb-3">
+            {{ form.ukuran_jersey.label(class="form-label") }}
+            {{ form.ukuran_jersey(class="form-select") }}
+            {% for err in form.ukuran_jersey.errors %}
+              <div class="text-danger small">{{ err }}</div>
+            {% endfor %}
+          </div>
+          <button type="submit" class="btn btn-danger w-100">Pesan Tiket</button>
+        </form>
+      </div>
+    </div>
   </div>
 </div>
 {% endblock %}

@@ -1,20 +1,57 @@
 {% extends "base.html" %}
+{% block title %}Tiket Saya - Event Lari 2026{% endblock %}
 {% block content %}
-<h3 class="mb-3">Riwayat Tiket Saya</h3>
-<table class="table table-bordered bg-white">
-  <thead class="table-dark">
-    <tr><th>ID</th><th>Kategori</th><th>Jersey</th><th>Nomor BIB</th><th>Status</th></tr>
-  </thead>
-  <tbody>
-    {% for r in daftar %}
-    <tr>
-      <td>#{{ r.id }}</td>
-      <td>{{ r.kategori.nama_kategori }}</td>
-      <td>{{ r.ukuran_jersey }}</td>
-      <td><strong>{{ r.nomor_bib or '-' }}</strong></td>
-      <td><span class="badge bg-{{ 'success' if r.status_bayar == 'Lunas' else 'warning' }}">{{ r.status_bayar }}</span></td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+<h3 class="fw-bold mb-3">Tiket Saya</h3>
+<div class="card shadow-sm">
+  <div class="card-body table-responsive">
+    <table class="table table-bordered align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Kategori</th>
+          <th scope="col">Ukuran Jersey</th>
+          <th scope="col">Status Bayar</th>
+          <th scope="col">Nomor BIB</th>
+          <th scope="col">Tanggal Pesan</th>
+          <th scope="col">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in daftar %}
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>{{ item.kategori.nama_kategori if item.kategori else "-" }}</td>
+          <td>{{ item.ukuran_jersey }}</td>
+          <td>
+            {% if item.status_bayar == "Lunas" %}
+              <span class="badge bg-success">Lunas</span>
+            {% elif item.status_bayar == "Batal" %}
+              <span class="badge bg-secondary">Batal</span>
+            {% else %}
+              <span class="badge bg-warning text-dark">Menunggu</span>
+            {% endif %}
+          </td>
+          <td>{{ item.nomor_bib or "-" }}</td>
+          <td>{{ item.tanggal_pesan.strftime("%d-%m-%Y %H:%M") }}</td>
+          <td>
+            {% if item.status_bayar == "Menunggu" %}
+              <!-- [html-validate-disable-next attribute-allowed-values] -->
+              <form method="POST" action="{{ url_for('batal_tiket', id=item.id) }}" class="d-inline"
+                    onsubmit="return confirm('Yakin ingin membatalkan reservasi tiket ini?');">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Batalkan</button>
+              </form>
+            {% else %}
+              <span class="text-muted small">-</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="text-center text-muted">Belum ada reservasi tiket.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
 {% endblock %}

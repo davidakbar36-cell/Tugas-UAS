@@ -126,6 +126,26 @@ def tiket_saya():
         db.select(Reservasi).filter_by(user_id=session["user_id"]).order_by(Reservasi.tanggal_pesan.desc())
     ).scalars().all()
     return render_template("tiket_saya.html", daftar=daftar)
+@app.post("/tiket-saya/batal/<int:id>")
+@login_required
+def batal_tiket(id):
+    res = db.get_or_404(Reservasi, id)
+
+    if res.user_id != session["user_id"]:
+        abort(403)
+
+    
+    if res.status_bayar != "Menunggu":
+        flash("Tiket yang sudah lunas atau dibatalkan tidak dapat dibatalkan.", "warning")
+        return redirect(url_for("tiket_saya"))
+
+    res.status_bayar = "Batal"
+    if res.kategori:
+        res.kategori.kuota += 1
+
+    db.session.commit()
+    flash(f"Reservasi tiket #{res.id} berhasil dibatalkan dan kuota telah dikembalikan.", "info")
+    return redirect(url_for("tiket_saya"))
 
 # --- ROUTE DASHBOARD ADMIN ---
 @app.route("/admin")
@@ -142,6 +162,10 @@ def admin_dashboard():
 @role_required("admin")
 def admin_verifikasi(id):
     res = db.get_or_404(Reservasi, id)
+    if res.status_bayar == "Batal":
+        flash(f"Tiket #{res.id} sudah dibatalkan peserta dan tidak bisa diverifikasi.", "warning")
+        return redirect(url_for("admin_dashboard"))
+
     res.status_bayar = "Lunas"
     res.nomor_bib = f"RUN-{1000 + res.id}"
     db.session.commit()

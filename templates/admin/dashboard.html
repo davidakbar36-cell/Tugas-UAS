@@ -1,34 +1,67 @@
 {% extends "base.html" %}
+{% block title %}Dashboard Admin - MLAYU REK OJOK TURU AE{% endblock %}
 {% block content %}
-<h3 class="mb-3">Dashboard Panitia (Admin)</h3>
+<h3 class="fw-bold mb-4">Dashboard Admin</h3>
+
 <div class="row g-3 mb-4">
-  <div class="col-md-6"><div class="card text-bg-primary p-3"><h4>{{ total_peserta }}</h4><span>Total Peserta Terdaftar</span></div></div>
-  <div class="col-md-6"><div class="card text-bg-success p-3"><h4>{{ total_tiket }}</h4><span>Total Reservasi Tiket</span></div></div>
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted small">Total Peserta Terdaftar</div>
+        <div class="fs-3 fw-bold">{{ total_peserta }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted small">Total Reservasi Tiket</div>
+        <div class="fs-3 fw-bold">{{ total_tiket }}</div>
+      </div>
+    </div>
+  </div>
 </div>
-<table class="table table-hover bg-white">
-  <thead class="table-dark">
-    <tr><th>ID</th><th>Peserta</th><th>Kategori</th><th>Jersey</th><th>BIB</th><th>Status</th><th>Aksi</th></tr>
-  </thead>
-  <tbody>
-    {% for r in reservasi %}
-    <tr>
-      <td>#{{ r.id }}</td>
-      <td>{{ r.peserta.nama }}</td>
-      <td>{{ r.kategori.nama_kategori }}</td>
-      <td>{{ r.ukuran_jersey }}</td>
-      <td>{{ r.nomor_bib or '-' }}</td>
-      <td>{{ r.status_bayar }}</td>
-      <td>
-        {% if r.status_bayar != 'Lunas' %}
-        <form method="POST" action="{{ url_for('admin_verifikasi', id=r.id) }}">
-          <button class="btn btn-sm btn-success">Verifikasi & Terbitkan BIB</button>
-        </form>
+
+<div class="card shadow-sm">
+  <div class="card-body table-responsive">
+    <h5 class="fw-bold mb-3">Daftar Reservasi</h5>
+    <table class="table table-striped align-middle mb-0">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Peserta</th>
+          <th scope="col">Kategori</th>
+          <th scope="col">Jersey</th>
+          <th scope="col">Status</th>
+          <th scope="col">No. BIB</th>
+          <th scope="col">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reservasi %}
+        <tr>
+          <td>{{ r.id }}</td>
+          <td>{{ r.peserta.nama if r.peserta else "-" }}</td>
+          <td>{{ r.kategori.nama_kategori if r.kategori else "-" }}</td>
+          <td>{{ r.ukuran_jersey }}</td>
+          <td>{{ r.status_bayar }}</td>
+          <td>{{ r.nomor_bib or "-" }}</td>
+          <td>
+            {% if r.status_bayar != "Lunas" %}
+          <form method="POST" action="{{ url_for('admin_verifikasi', id=r.id) }}" class="d-inline">
+          <button type="submit" class="btn btn-sm btn-success">Verifikasi</button>
+          </form>
+            {% else %} <span class="text-success small">MANTAPP GASSS TERVERIFIKASI LURR</span>
+          {% endif %}
+          </td>
+        </tr>
         {% else %}
-        <span class="text-success fw-bold">Terverifikasi</span>
-        {% endif %}
-      </td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+        <tr>
+          <td colspan="7" class="text-center text-muted">BelumM ADA DATA TERVERIFIKASI.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
 {% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Kelola Kategori - MLAYU REK OJOK TURU AE{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="fw-bold mb-3">Tambah Kategori Lari</h5>
+        <form method="POST">
+          {{ form.hidden_tag() }}
+          <div class="mb-3">
+            {{ form.nama_kategori.label(class="form-label") }}
+            {{ form.nama_kategori(class="form-control") }}
+            {% for err in form.nama_kategori.errors %}
+              <div class="text-danger small">{{ err }}</div>
+            {% endfor %}
+          </div>
+          <div class="mb-3">
+            {{ form.jarak_km.label(class="form-label") }}
+            {{ form.jarak_km(class="form-control") }}
+            {% for err in form.jarak_km.errors %}
+              <div class="text-danger small">{{ err }}</div>
+            {% endfor %}
+          </div>
+          <div class="mb-3">
+            {{ form.harga.label(class="form-label") }}
+            {{ form.harga(class="form-control") }}
+            {% for err in form.harga.errors %}
+              <div class="text-danger small">{{ err }}</div>
+            {% endfor %}
+          </div>
+          <div class="mb-3">
+            {{ form.kuota.label(class="form-label") }}
+            {{ form.kuota(class="form-control") }}
+            {% for err in form.kuota.errors %}
+              <div class="text-danger small">{{ err }}</div>
+            {% endfor %}
+          </div>
+          <button type="submit" class="btn btn-danger w-100">Tambah Kategori</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body table-responsive">
+        <h5 class="fw-bold mb-3">Daftar Kategori</h5>
+        <table class="table table-bordered align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Nama Kategori</th>
+              <th scope="col">Jarak (KM)</th>
+              <th scope="col">Harga</th>
+              <th scope="col">Kuota</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for k in daftar_kategori %}
+            <tr>
+              <td>{{ k.nama_kategori }}</td>
+              <td>{{ k.jarak_km }} KM</td>
+              <td>Rp{{ "{:,}".format(k.harga) }}</td>
+              <td>{{ k.kuota }}</td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="4" class="text-center text-muted">Belum ada kategori.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
