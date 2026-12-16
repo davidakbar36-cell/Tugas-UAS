@@ -133,13 +133,18 @@ def main():
         total_users, total_kat, inserted_res = migrate_data(target_app)
     except OperationalError as exc:
         msg = str(exc.orig or exc)
-        hint = (
-            "\nTips: Jika memakai 'db.<project>.supabase.co' dan gagal resolve DNS (IPv6-only), "
-            "ubah Method di Supabase Connect menjadi 'Session pooler' (port 5432) atau 'Transaction pooler' (port 6543), "
-            "lalu pastikan tanda '[' dan ']' di sekitar password sudah dihapus."
-            if "getaddrinfo failed" in msg or "supabase.co" in Config.SQLALCHEMY_DATABASE_URI
-            else ""
-        )
+        if "password authentication failed" in msg:
+            hint = (
+                "\nTips: Password database tidak cocok. Reset lewat Supabase Dashboard -> "
+                "Project Settings -> Database -> Reset database password, lalu update DATABASE_URL di .env."
+            )
+        elif "getaddrinfo failed" in msg:
+            hint = (
+                "\nTips: Jika memakai 'db.<project>.supabase.co' (IPv6-only), ubah Method di Supabase Connect "
+                "menjadi 'Session pooler' (port 5432) atau 'Transaction pooler' (port 6543)."
+            )
+        else:
+            hint = ""
         raise SystemExit(f"Gagal terhubung ke PostgreSQL/Supabase: {msg}{hint}") from exc
 
     print(
